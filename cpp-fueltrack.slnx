@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="cpp-fueltrack.vcxproj" />
+  <Project Path="cpp-fueltrack.vcxproj" Id="5b83738e-af6c-45ab-85c1-08933c2676e9" />
 </Solution>
