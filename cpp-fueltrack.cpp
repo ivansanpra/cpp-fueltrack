@@ -43,29 +43,186 @@ double calculateVehicleRange(double fuelEfficiency, double availableFuel) {
 // Main function
 int main() {
 
+    int option = -1;
+
     cout << fixed << setprecision(2);
 
-    cout << "===== FUEL TRACK - CALCULATION TESTS =====\n\n";
+    do {
 
-    cout << "Fuel efficiency: "
-        << calculateFuelEfficiency(300, 20)
-        << " km/L\n";
+        showMenu();
 
-    cout << "Fuel consumption: "
-        << calculateFuelConsumption(300, 20)
-        << " L/100 km\n";
+        cout << "Select an option: ";
 
-    cout << "Required fuel: "
-        << calculateRequiredFuel(250, 15)
-        << " L\n";
+        if (!(cin >> option)) {
+            cout << "Invalid input.\n";
+            return 1;
+        }
 
-    cout << "Trip cost: $"
-        << calculateTripCost(250, 15, 24)
-        << " MXN\n";
+        switch (option) {
 
-    cout << "Vehicle range: "
-        << calculateVehicleRange(15, 40)
-        << " km\n";
+            // Calculate fuel efficiency
+        case 1: {
+
+            double distance;
+            double liters;
+
+            cout << "Distance traveled (km): ";
+
+            if (!(cin >> distance)) {
+                return 1;
+            }
+
+            cout << "Fuel consumed (L): ";
+
+            if (!(cin >> liters)) {
+                return 1;
+            }
+
+            double result =
+                calculateFuelEfficiency(distance, liters);
+
+            cout << "Fuel efficiency: "
+                << result << " km/L\n";
+
+            break;
+        }
+
+              // Calculate fuel consumption
+        case 2: {
+
+            double distance;
+            double liters;
+
+            cout << "Distance traveled (km): ";
+
+            if (!(cin >> distance)) {
+                return 1;
+            }
+
+            cout << "Fuel consumed (L): ";
+
+            if (!(cin >> liters)) {
+                return 1;
+            }
+
+            double result =
+                calculateFuelConsumption(distance, liters);
+
+            cout << "Fuel consumption: "
+                << result << " L/100 km\n";
+
+            break;
+        }
+
+              // Calculate required fuel
+        case 3: {
+
+            double distance;
+            double fuelEfficiency;
+
+            cout << "Distance to travel (km): ";
+
+            if (!(cin >> distance)) {
+                return 1;
+            }
+
+            cout << "Fuel efficiency (km/L): ";
+
+            if (!(cin >> fuelEfficiency)) {
+                return 1;
+            }
+
+            double result =
+                calculateRequiredFuel(distance, fuelEfficiency);
+
+            cout << "Required fuel: "
+                << result << " L\n";
+
+            break;
+        }
+
+              // Calculate trip cost
+        case 4: {
+
+            double distance;
+            double fuelEfficiency;
+            double fuelPrice;
+
+            cout << "Distance to travel (km): ";
+
+            if (!(cin >> distance)) {
+                return 1;
+            }
+
+            cout << "Fuel efficiency (km/L): ";
+
+            if (!(cin >> fuelEfficiency)) {
+                return 1;
+            }
+
+            cout << "Fuel price (MXN/L): ";
+
+            if (!(cin >> fuelPrice)) {
+                return 1;
+            }
+
+            double result =
+                calculateTripCost(distance, fuelEfficiency, fuelPrice);
+
+            cout << "Trip cost: $"
+                << result << " MXN\n";
+
+            break;
+        }
+
+              // Calculate vehicle range
+        case 5: {
+
+            double fuelEfficiency;
+            double availableFuel;
+
+            cout << "Fuel efficiency (km/L): ";
+
+            if (!(cin >> fuelEfficiency)) {
+                return 1;
+            }
+
+            cout << "Available fuel (L): ";
+
+            if (!(cin >> availableFuel)) {
+                return 1;
+            }
+
+            double result =
+                calculateVehicleRange(fuelEfficiency, availableFuel);
+
+            cout << "Vehicle range: "
+                << result << " km\n";
+
+            break;
+        }
+
+              // Exit the application
+        case 0: {
+
+            cout << "Thank you for using FuelTrack!\n";
+
+            break;
+        }
+
+              // Handle invalid options
+        default: {
+
+            cout << "Invalid option.\n";
+
+            break;
+        }
+
+        }
+
+        cout << "\n";
+
+    } while (option != 0);
 
     return 0;
 }
