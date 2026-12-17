@@ -1,5 +1,8 @@
 #include <iostream>
 #include <iomanip>
+#include <string>
+#include <sstream>
+#include <cmath>
 using namespace std;
 
 // Display the main menu
@@ -40,6 +43,70 @@ double calculateVehicleRange(double fuelEfficiency, double availableFuel) {
     return fuelEfficiency * availableFuel;
 }
 
+// Read and validate numeric input
+bool readNumber(const string& message,
+    double& value,
+    bool allowZero) {
+
+    string line;
+
+    while (true) {
+
+        cout << message;
+
+        if (!getline(cin, line)) {
+            return false;
+        }
+
+        istringstream input(line);
+
+        double number;
+        char extra;
+
+        if ((input >> number) &&
+            !(input >> extra) &&
+            isfinite(number) &&
+            (allowZero ? number >= 0 : number > 0)) {
+
+            value = number;
+
+            return true;
+        }
+
+        cout << "Invalid input. Please try again.\n";
+    }
+}
+// Read and validate menu selection
+bool readOption(int& option) {
+
+    string line;
+
+    while (true) {
+
+        cout << "Select an option: ";
+
+        if (!getline(cin, line)) {
+            return false;
+        }
+
+        istringstream input(line);
+
+        int number;
+        char extra;
+
+        if ((input >> number) &&
+            !(input >> extra) &&
+            number >= 0 &&
+            number <= 5) {
+
+            option = number;
+
+            return true;
+        }
+
+        cout << "Invalid option. Select from 0 to 5.\n";
+    }
+}
 // Main function
 int main() {
 
@@ -53,9 +120,8 @@ int main() {
 
         cout << "Select an option: ";
 
-        if (!(cin >> option)) {
-            cout << "Invalid input.\n";
-            return 1;
+        if (!readOption(option)) {
+            return 0;
         }
 
         switch (option) {
@@ -68,13 +134,13 @@ int main() {
 
             cout << "Distance traveled (km): ";
 
-            if (!(cin >> distance)) {
+            if (!readNumber("Distance traveled (km): ", distance, false)) {
                 return 1;
             }
 
             cout << "Fuel consumed (L): ";
 
-            if (!(cin >> liters)) {
+            if (!readNumber("Fuel consumed (L): ", liters, false)) {
                 return 1;
             }
 
@@ -95,13 +161,13 @@ int main() {
 
             cout << "Distance traveled (km): ";
 
-            if (!(cin >> distance)) {
+            if (!readNumber("Distance traveled (km): ", distance, false)) {
                 return 1;
             }
 
             cout << "Fuel consumed (L): ";
 
-            if (!(cin >> liters)) {
+            if (!readNumber("Fuel consumed (L): ", liters, false)) {
                 return 1;
             }
 
@@ -122,13 +188,13 @@ int main() {
 
             cout << "Distance to travel (km): ";
 
-            if (!(cin >> distance)) {
+            if (!readNumber("Distance to travel (km): ", distance, false)) {
                 return 1;
             }
 
             cout << "Fuel efficiency (km/L): ";
 
-            if (!(cin >> fuelEfficiency)) {
+            if (!readNumber("Fuel efficiency (km/L): ", fuelEfficiency, false)) {
                 return 1;
             }
 
@@ -150,19 +216,19 @@ int main() {
 
             cout << "Distance to travel (km): ";
 
-            if (!(cin >> distance)) {
+            if (!readNumber("Distance to travel (km): ", distance, false)) {
                 return 1;
             }
 
             cout << "Fuel efficiency (km/L): ";
 
-            if (!(cin >> fuelEfficiency)) {
+            if (!readNumber("Fuel efficiency (km/L): ", fuelEfficiency, false)) {
                 return 1;
             }
 
             cout << "Fuel price (MXN/L): ";
 
-            if (!(cin >> fuelPrice)) {
+            if (!readNumber("Fuel price (MXN/L): ", fuelPrice, false)) {
                 return 1;
             }
 
@@ -183,13 +249,13 @@ int main() {
 
             cout << "Fuel efficiency (km/L): ";
 
-            if (!(cin >> fuelEfficiency)) {
+            if (!readNumber("Fuel efficiency (km/L): ", fuelEfficiency, false)) {
                 return 1;
             }
 
             cout << "Available fuel (L): ";
 
-            if (!(cin >> availableFuel)) {
+            if (!readNumber("Available fuel (L): ", availableFuel, false)) {
                 return 1;
             }
 
