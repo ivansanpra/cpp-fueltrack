@@ -107,10 +107,105 @@ bool readOption(int& option) {
         cout << "Invalid option. Select from 0 to 5.\n";
     }
 }
+// Display and validate calculation results
+void printResult(double result,
+    const string& label,
+    const string& unit) {
+
+    if (!isfinite(result)) {
+        cout << "Error: Result exceeds numeric limits.\n";
+        return;
+    }
+
+    cout << label
+        << fixed << setprecision(2)
+        << result
+        << unit
+        << "\n";
+}
+
+// Compare a calculation against an expected result
+bool checkCalculation(const string& name,
+    double actual,
+    double expected) {
+
+    const double tolerance = 0.000001;
+
+    bool passed =
+        isfinite(actual) &&
+        abs(actual - expected) < tolerance;
+
+    cout << (passed ? "[PASS] " : "[FAIL] ")
+        << name << "\n";
+
+    return passed;
+}
+// Run automated calculation tests
+bool runCalculationTests() {
+
+    int passed = 0;
+    int total = 0;
+
+    cout << "===== FUELTRACK TEST SUITE =====\n\n";
+
+    passed += checkCalculation(
+        "Fuel efficiency",
+        calculateFuelEfficiency(300, 20),
+        15.0
+    );
+    total++;
+
+    passed += checkCalculation(
+        "Fuel consumption",
+        calculateFuelConsumption(300, 20),
+        6.6666666667
+    );
+    total++;
+
+    passed += checkCalculation(
+        "Required fuel",
+        calculateRequiredFuel(250, 15),
+        16.6666666667
+    );
+    total++;
+
+    passed += checkCalculation(
+        "Trip cost",
+        calculateTripCost(250, 15, 24),
+        400.0
+    );
+    total++;
+
+    passed += checkCalculation(
+        "Vehicle range",
+        calculateVehicleRange(15, 40),
+        600.0
+    );
+    total++;
+
+    passed += checkCalculation(
+        "Empty fuel tank",
+        calculateVehicleRange(15, 0),
+        0.0
+    );
+    total++;
+
+    cout << "\nTests passed: "
+        << passed << "/" << total << "\n";
+
+    return passed == total;
+}
 // Main function
-int main() {
+int main(int argc, char* argv[]) {
+
+    if (argc == 2 &&
+        string(argv[1]) == "--self-test") {
+
+        return runCalculationTests() ? 0 : 1;
+    }
 
     int option = -1;
+
 
     cout << fixed << setprecision(2);
 
@@ -147,8 +242,7 @@ int main() {
             double result =
                 calculateFuelEfficiency(distance, liters);
 
-            cout << "Fuel efficiency: "
-                << result << " km/L\n";
+            printResult(result, "Fuel efficiency: ", " km/L");
 
             break;
         }
@@ -174,8 +268,7 @@ int main() {
             double result =
                 calculateFuelConsumption(distance, liters);
 
-            cout << "Fuel consumption: "
-                << result << " L/100 km\n";
+            printResult(result, "Fuel consumption: ", " L/100 km");
 
             break;
         }
@@ -201,8 +294,7 @@ int main() {
             double result =
                 calculateRequiredFuel(distance, fuelEfficiency);
 
-            cout << "Required fuel: "
-                << result << " L\n";
+            printResult(result, "Required fuel: ", " L");
 
             break;
         }
@@ -235,8 +327,7 @@ int main() {
             double result =
                 calculateTripCost(distance, fuelEfficiency, fuelPrice);
 
-            cout << "Trip cost: $"
-                << result << " MXN\n";
+            printResult(result, "Trip cost: $", " MXN");
 
             break;
         }
@@ -262,8 +353,7 @@ int main() {
             double result =
                 calculateVehicleRange(fuelEfficiency, availableFuel);
 
-            cout << "Vehicle range: "
-                << result << " km\n";
+            printResult(result, "Vehicle range: ", " km");
 
             break;
         }
